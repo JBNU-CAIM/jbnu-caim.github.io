@@ -1,14 +1,16 @@
-## 변경한 연구 소개
+## Research area and project
 
-- 분야와 프로젝트 폴더
-- 등록 또는 수정한 내용
+Which area and project does this change affect?
 
-## 공개 전 확인
+## What changed?
 
-- [ ] 연구 소개와 작성자 표기를 내부에서 먼저 검토했습니다.
-- [ ] 목표, 해석 결과와 실측 결과를 구분했습니다.
-- [ ] 설계 원본, 미발표 수치, 비공개 링크와 개인 연락처를 제외했습니다.
-- [ ] 분야 목록에서 프로젝트 소개로 연결되며 중복 항목이 없습니다.
-- [ ] Files changed에서 담당 프로젝트 외에 의도하지 않은 변경이 없는지 확인했습니다.
+Summarize the change in one or two sentences.
 
-작성자 이외의 검토자가 확인한 뒤 병합해 주세요.
+## Review
+
+- [ ] Our team has cleared the text and attribution for public viewing.
+- [ ] Targets, model estimates and physical measurements are clearly distinguished.
+- [ ] No private files, internal links, unpublished specifications or personal contact details are included.
+- [ ] The area index links to the project and I have checked the changed files.
+
+Please have someone other than the author review the change before merging.

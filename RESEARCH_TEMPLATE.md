@@ -1,23 +1,23 @@
-# 연구 소개 양식
+# Project overview template
 
-[분야 선택과 등록 순서](CONTRIBUTING.md) · [QDD 예시](03-robot/qdd-actuator/README.md) · [작성 도구](https://jbnu-caim.github.io/guide.html)
+[Folder map and instructions](CONTRIBUTING.md) · [Project editor](https://jbnu-caim.github.io/guide.html) · [QDD example](03-robot/qdd-actuator/README.md)
 
-분야 폴더 안에서 프로젝트별로 README.md를 만듭니다. 아래 코드 블록만 복사해서 대괄호 부분을 바꿔 주세요. 소속 팀 또는 공개에 동의한 GitHub 아이디를 씁니다. 아직 결과가 없으면 현재 단계와 검증 계획을 적습니다.
+Save a short public overview at `area/project-name/README.md`. Use a team name or a public GitHub handle with permission. Replace the text in brackets.
 
 ```markdown
-# [연구 제목]
+# [Project title]
 
-**[세부 주제]** · [연구 단계] · [팀명] · [YYYY-MM-DD]
+**[Topic]** · [Stage] · [Team or GitHub handle] · [YYYY-MM-DD]
 
-- **연구 질문**　[어떤 문제를 풀고 싶은가?]
-- **접근 방법**　[어떻게 시도하고 무엇을 비교하는가?]
-- **현재까지의 근거**　[계산, 시뮬레이션, 실험에서 확인한 내용과 한계는 무엇인가?]
-- **다음 과제**　[어떤 점을 검증하거나 개선할 계획인가?]
-- **자료 범위**　연구 소개만 공개합니다. 원본은 연구실 내부에서 관리합니다.
+- **Research question** — [What problem are you trying to solve?]
+- **Approach** — [What are you comparing or testing?]
+- **Evidence** — [What is supported by models or measurements? What remains uncertain?]
+- **Next steps** — [What will you check next?]
+- **Access** — This overview is public. Design files and research records stay in the lab’s private repository.
 ```
 
-같은 브랜치에서 분야별 목록에도 아래 형식의 링크 한 줄을 작성하세요.
+Add one link to the README in your area folder.
 
 ```markdown
-- [연구 제목](프로젝트명/README.md)
+- [Project title](project-name/README.md)
 ```

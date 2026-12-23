@@ -1,42 +1,45 @@
-# 연구원용 프로젝트 등록 안내
+# Contribute a project
 
-[전체 목록](README.md) · [QDD 사례](03-robot/qdd-actuator/README.md) · [작성 도구](https://jbnu-caim.github.io/guide.html) · [빈 양식](RESEARCH_TEMPLATE.md)
+[Research home](README.md) · [QDD example](03-robot/qdd-actuator/README.md) · [Project editor](https://jbnu-caim.github.io/guide.html) · [한국어 안내](#한국어-안내)
 
-## 1. 자료를 올릴 곳 정하기
+## Choose the right place
 
-| 자료 | 보관 위치 | 변경 방법 |
+| Material | Where it goes | Who can change it |
 | --- | --- | --- |
-| 원본, 실험 기록, 설계 변경 이력 | 담당 프로젝트의 비공개 저장소 | 해당 프로젝트 팀에 배정된 연구원이 직접 등록 |
-| 외부에 공개할 소개 | 공용 저장소의 분야 폴더 안 프로젝트별 README.md | 별도 브랜치에서 변경 요청 |
-| 프로젝트 링크 | 해당 분야의 README.md | 소개와 같은 변경 요청에서 검토 |
+| Design sources, test data, code and internal reviews | Assigned private project repository | Project team and administrators |
+| Public overview and link | This repository | Contributors propose changes. A reviewer checks them before merge. |
 
-비공개 저장소 이름 옆에 **Private**가 표시되는지 확인합니다. 편집할 수 없다면 연구실 관리자에게 GitHub 아이디와 담당 프로젝트를 내부 채널로 전달하세요. 원본은 부품이나 실험별로 구분하고 이전 결과를 재현할 수 있게 개정별 폴더를 남깁니다. 기록에 사용한 도구, 입력 조건, 실행 순서, 결과와 한계를 함께 적습니다.
+**Public branches, forks, issues and pull requests can be read before merge.** Check the wording and attribution with your team before creating a public branch. Omit unpublished specifications, internal links, private file names and personal contact information.
 
-**공개 저장소의 브랜치, 포크, 이슈와 변경 요청은 병합 전에도 공개됩니다.** 공개할 제목과 문장, 작성자 표기를 연구실에서 먼저 확인합니다. 비공개 파일, 세부 설계값, 내부 링크, 개인 연락처는 올리지 않습니다.
+## Add a project
 
-## 2. 분야와 프로젝트 폴더 정하기
+1. Choose an area and a stable folder name. Use lowercase letters, digits and single hyphens. If a project spans areas, keep one primary overview and link to it from the other area.
+2. Start with the [project editor](https://jbnu-caim.github.io/guide.html) or [copy the template](RESEARCH_TEMPLATE.md). Describe the question, approach, evidence and next test. Distinguish measured results from model estimates and design targets.
+3. Create a branch from the latest `main`. If you need a fork, select **Fork**, then create a branch in your copy. For an existing fork, use **Sync fork** first.
+4. On your branch, choose **Add file → Create new file** at the repository root. Enter the full path provided by the editor, paste the overview, preview it and commit. For an existing project, edit its current file.
+5. In the same branch, add the editor’s one-line link to the area's README. Replace the empty-list message on the first submission. Keep the home page focused on selected work.
+6. Open **Pull requests → New pull request** against `JBNU-CAIM/jbnu-caim.github.io` on `main`. Check **Files changed**. Have another reviewer check the links, technical claims and public scope. Respond to feedback on the same branch. Request a new review after edits.
 
-| 분류 | 분야별 목록 | 프로젝트 소개 경로 |
+### Folder map
+
+| Area | Index | Example path format |
 | --- | --- | --- |
-| 자율 지상체 | [01-ground](01-ground/README.md) | `01-ground/프로젝트명/README.md` |
-| 드론 | [02-drone](02-drone/README.md) | `02-drone/프로젝트명/README.md` |
-| 로봇 | [03-robot](03-robot/README.md) | `03-robot/프로젝트명/README.md` |
+| Autonomous Ground Vehicles | [01-ground](01-ground/README.md) | `01-ground/project-name/README.md` |
+| Drones | [02-drone](02-drone/README.md) | `02-drone/project-name/README.md` |
+| Robotics | [03-robot](03-robot/README.md) | `03-robot/qdd-actuator/README.md` |
 
-폴더명은 담당자가 바뀌어도 유지할 수 있게 연구 주제로 정합니다. 영문 소문자, 숫자, 하이픈을 사용합니다. 두 분야에 걸치면 대표 폴더 한 곳에 소개를 두고, 다른 분야 목록에서는 그 문서로 연결합니다.
-
-예를 들어 QDD는 `03-robot/qdd-actuator/README.md`에 소개를 작성하고 `03-robot/README.md`에 아래 한 줄을 추가합니다.
+For the shoulder project, the [Robotics index](03-robot/README.md) contains this link.
 
 ```markdown
-- [휴머노이드 로봇 관절용 QDD 액추에이터 개발](qdd-actuator/README.md)
+- [QDD Actuators for Humanoid Robots](qdd-actuator/README.md)
 ```
 
-## 3. GitHub에서 등록하기
+## 한국어 안내
 
-1. [작성 도구](https://jbnu-caim.github.io/guide.html)에서 **새 연구 작성**을 누릅니다. 분야와 폴더명을 선택한 뒤 연구 질문, 접근 방법, 근거와 다음 과제를 적습니다. 목표, 계산 예측, 실측 결과를 구분합니다.
-2. [공용 저장소](https://github.com/JBNU-CAIM/jbnu-caim.github.io)의 최신 main에서 새 브랜치를 만듭니다. 직접 쓰기 권한이 없으면 **Fork**로 사본을 만들고 사본에서 작업합니다. 기존 사본은 **Sync fork**로 갱신합니다.
-3. 새 브랜치의 최상위에서 **Add file → Create new file**을 선택합니다. 작성 도구가 표시한 전체 경로를 파일명에 입력하면 하위 폴더가 만들어집니다. **소개글 복사**를 눌러 본문에 붙여 넣고 **Commit changes**로 저장합니다. 기존 연구는 해당 파일의 연필 아이콘으로 수정합니다.
-4. 같은 브랜치의 분야별 목록에 **목록 링크 복사**로 만든 한 줄을 추가합니다. 첫 프로젝트라면 비어 있다는 안내 문장을 지우고 최상위 목록의 ‘공개 프로젝트 등록 전’도 새 소개 링크로 바꿉니다. 같은 링크를 중복 등록하지 않습니다.
-5. **Pull requests → New pull request**에서 받는 쪽이 `JBNU-CAIM/jbnu-caim.github.io`의 `main`인지 확인합니다. 포크에서 작업했다면 **Contribute → Open pull request**도 가능합니다. **Files changed**에서 필요한 문서만 포함됐는지 확인합니다.
-6. 다른 연구원이 문구와 링크를 검토합니다. 수정 의견은 같은 브랜치에 반영하고 새 승인을 받습니다. 검토 후 병합하면 GitHub Pages에 반영됩니다. 새 프로젝트가 여러 개라면 최상위 목록에 모두 옮기지 않아도 분야별 목록에서 찾을 수 있습니다.
+1. **원본은 내부에서 관리합니다.** 담당 프로젝트의 저장소 이름 옆에 **Private** 표시가 있는지 확인하세요. 파일을 올릴 수 없으면 관리자에게 내부 채널로 GitHub 아이디와 프로젝트명을 알려 주세요. 이전 개정의 자료가 남도록 새 폴더에 저장하세요.
+2. **공개 문구를 먼저 검토합니다.** 공개 저장소에서는 병합 전에도 브랜치와 변경 요청이 보입니다. 미발표 수치, 설계 원본, 내부 링크와 개인 연락처를 제외하고, 모델 예측과 실측을 구분해 주세요.
+3. [작성 도구](https://jbnu-caim.github.io/guide.html?lang=ko)에서 **한국어** 안내를 선택하고 영문 소개를 작성합니다. 자율 지상체는 `01-ground`, 드론은 `02-drone`, 로봇은 `03-robot`입니다. 폴더명은 담당자가 바뀌어도 유지할 수 있는 연구 주제로 정합니다.
+4. **새 브랜치에서 소개와 링크를 함께 등록합니다.** 권한이 없으면 **Fork**로 사본을 만듭니다. 최신 main에서 새 브랜치를 만들고 **Add file → Create new file**을 선택합니다. 작성 도구가 만든 전체 경로와 소개를 붙여 넣고 저장합니다. 같은 브랜치의 분야별 README에 링크 한 줄을 추가합니다.
+5. **동료에게 검토를 요청합니다.** 변경 대상이 공용 저장소의 main인지 확인하고 두 파일을 하나의 PR로 제출합니다. 다른 연구원의 검토가 끝난 뒤 병합합니다. 수정했다면 다시 승인을 받습니다.
 
-실수로 민감한 자료를 공개했다면 내부 채널로 관리자에게 즉시 알립니다. 공개 댓글에 내용을 다시 올리지 마세요. 최신 파일을 삭제해도 이전 커밋에 사본이 남을 수 있습니다.
+공개하면 안 되는 자료를 올렸다면 내부 채널로 관리자에게 즉시 연락하세요. 공개 댓글에 해당 자료를 다시 올리지 마세요.
