@@ -1,16 +1,10 @@
-## Research area and project
+## Project or change
 
-Which area and project does this change affect?
+Which research area and folder does this affect? Summarize the change in one or two sentences.
 
-## What changed?
+## Before merging
 
-Summarize the change in one or two sentences.
-
-## Review
-
-- [ ] Our team has cleared the text and attribution for public viewing.
-- [ ] Targets, model estimates and physical measurements are clearly distinguished.
-- [ ] No private files, internal links, unpublished specifications or personal contact details are included.
-- [ ] The area index links to the project and I have checked the changed files.
-
-Please have someone other than the author review the change before merging.
+- [ ] I checked **Files changed** and confirmed the paths and links.
+- [ ] All text and attribution are suitable for public viewing.
+- [ ] Where applicable, I distinguished targets, model estimates and measurements.
+- [ ] The change contains no private files, internal links, unpublished specifications or personal contact details.

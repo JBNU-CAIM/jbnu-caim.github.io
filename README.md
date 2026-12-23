@@ -16,14 +16,16 @@ How can a humanoid shoulder carry the weight of an arm and its payload while res
 
 ## Research areas
 
-| Area | Scope |
-| --- | --- |
-| [Autonomous Ground Vehicles](01-ground/README.md) | Wheeled platforms and autonomous ground mobility |
-| [Drones](02-drone/README.md) | Aerial platforms and autonomous flight |
-| [Robotics](03-robot/README.md) | Robot mechanisms, actuators and joint motion |
+| Browse project folders | Scope | Add a project |
+| --- | --- | --- |
+| [Autonomous Ground Vehicles](01-ground/) | Wheeled platforms and autonomous navigation on land | [New project](https://jbnu-caim.github.io/guide.html?area=01-ground) |
+| [Drones](02-drone/) | Aerial platforms and autonomous flight | [New project](https://jbnu-caim.github.io/guide.html?area=02-drone) |
+| [Robotics](03-robot/) | Robot mechanisms, actuators and joint motion | [New project](https://jbnu-caim.github.io/guide.html?area=03-robot) |
 
 ## Share a project
 
-Lab members can use the [project editor](https://jbnu-caim.github.io/guide.html) or [Markdown template](RESEARCH_TEMPLATE.md). Submit a public overview and its area link in one pull request. Keep design files, raw data and internal reviews in the assigned private repository.
+Choose **New project** in your area. Enter a public title and folder name, then submit your overview on GitHub. Each merged project appears as a folder in its area. Keep original designs, raw data and internal reviews in the assigned private repository.
+
+[QDD example in the editor](https://jbnu-caim.github.io/guide.html) · [Markdown template](RESEARCH_TEMPLATE.md) · [Submission guide](CONTRIBUTING.md)
 
 [Jeonbuk National University](https://www.jbnu.ac.kr/) · [CAiM on GitHub](https://github.com/JBNU-CAIM)

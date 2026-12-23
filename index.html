@@ -95,6 +95,20 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:780px){.bar{min-height:67px;gap:10px}.word{font-size:24px}.wrap{width:90%}nav{gap:14px}nav>a:not(.repo){display:none}.repo{padding:7px 10px}.stage{display:flex;flex-direction:column;align-items:start}.copy{width:100%;padding:41px 0 0}.kicker{font-size:11px;letter-spacing:1px}h1{font-size:clamp(34px,8.4vw,58px);line-height:1.08;margin:17px 0 14px}html:lang(ko) h1{font-size:clamp(30px,7.2vw,50px)}.intro{max-width:540px}.hero figure{width:min(100%,465px);aspect-ratio:1.34;align-self:center;margin:18px auto 28px}.hero figure>img{width:100%;right:0;top:50%;max-height:100%}figcaption{bottom:-11px;right:0;font-size:9px}.actions{margin-top:20px}.btn{font-size:14px;padding:12px 15px;gap:12px}.meta{font-size:13px}#areas{padding:37px 0 42px}.areas{grid-template-columns:1fr;gap:12px;margin-top:20px}.area{display:grid;grid-template-columns:29% 1fr;grid-template-rows:auto auto auto;gap:3px 16px;align-items:center;padding:17px 20px 17px 13px}.art{width:100%;grid-column:1;grid-row:1/4;margin:auto}.index{grid-row:1;grid-column:2;font-size:11px}.area>.arrow{width:17px;top:13px;right:13px}.area p{margin:0;font-size:13px}.area h3{font-size:19px}.area h3,.area p{grid-column:2}h2{font-size:28px}.topline{gap:10px;flex-wrap:wrap}.link{font-size:13px}.about{padding:38px 0}.about .wrap{display:block}.about h2{font-size:30px}.about p{font-size:16px;margin-top:15px}.bottom{flex-direction:column;align-items:start;gap:12px}dialog article{padding:22px}dialog h2{font-size:27px}}
 @media(max-width:430px){.topline>.link{font-size:12px;gap:4px}.bar .repo{font-size:0;gap:0;padding:7px;border:0}nav{gap:10px}.topline h2{font-size:26px}.hero figure{margin-top:16px}.actions{gap:14px}.area{grid-template-columns:27% 1fr;column-gap:12px}.area h3{font-size:18px}.art{width:108%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.field{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:11px;min-width:0}
+.field:focus-within{border-color:#7098ed}
+.field .area{border:0;flex:1;border-radius:10px 10px 0 0}
+.field .area:hover{background:#f5f9ff;color:var(--blue)}
+.folder-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-inline:22px;padding-block:13px;border-top:1px solid var(--line)}
+.folder-actions a{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:20px;min-height:35px}
+.folder-actions a:hover{text-decoration:underline;text-underline-offset:3px}
+.folder-actions svg{flex-shrink:0}
+.folder-actions .new-project{padding:8px 12px;letter-spacing:-.013em;border-radius:7px;background:#eaf1ff;color:#1146bc}
+.folder-actions .new-project:hover{background:#dce8ff;text-decoration:none}
+@media(max-width:1120px){.folder-actions{margin-inline:14px}.folder-actions a{font-size:13px}.folder-actions .new-project{padding-inline:9px}}
+@media(min-width:781px) and (max-width:935px){.folder-actions{margin-inline:10px;gap:4px}.folder-actions a{font-size:12px;gap:4px}.folder-actions .new-project{padding-inline:6px}}
+@media(max-width:780px){.folder-actions{margin-inline:18px;padding-block:10px}.folder-actions a{min-height:37px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -117,6 +131,7 @@ body:has(dialog[open]){overflow:hidden}
 <section class="wrap" id="areas" aria-labelledby="areas-heading">
 <div class="topline"><h2 id="areas-heading" data-ko="연구 분야">Research areas</h2><a class="link" href="https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main"><span data-ko="연구 목록">Project index</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div>
 <div class="areas">
+<article class="field" aria-labelledby="area-01-ground">
 <a class="area" href="https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main/01-ground"><span class="index">01</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 15 15 5M5 5h10v10"/></svg><div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 180 112" fill="none" stroke="#193653" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <path d="M12 68 72 46 165 78 102 105Z" fill="#e4eff9" stroke-width="0"/>
 <defs><g id="ground-tire">
@@ -164,7 +179,12 @@ body:has(dialog[open]){overflow:hidden}
 <path d="M113 27 123 33V44L111 39Z" fill="#deebf7" stroke-width="1"/>
 <ellipse cx="131" cy="35" rx="3" ry="3.5" fill="#155ee9" stroke-width="0.9" stroke="#f8fbff"/>
 <ellipse cx="126" cy="37" rx="1" ry="1.2" fill="#deebf7" stroke-width="0"/>
-</svg></div><h3 data-ko="자율 지상체">Autonomous Ground Vehicles</h3><p data-ko="바퀴형 플랫폼과 지상 자율주행">Wheeled platforms and autonomous navigation on land</p></a>
+</svg></div><h3 id="area-01-ground" data-ko="자율 지상체">Autonomous Ground Vehicles</h3><p data-ko="바퀴형 플랫폼과 지상 자율주행">Wheeled platforms and autonomous navigation on land</p></a>
+<div class="folder-actions">
+<a href="https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main/01-ground" aria-labelledby="browse-01-ground area-01-ground"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 15.5V4a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1ZM2 7.5h16"/></svg><span id="browse-01-ground" data-ko="폴더 보기">Folders</span></a>
+<a href="./guide.html?area=01-ground" class="new-project" data-area="01-ground" aria-labelledby="create-01-ground area-01-ground"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg><span id="create-01-ground" data-ko="새 프로젝트">New project</span></a>
+</div></article>
+<article class="field" aria-labelledby="area-02-drone">
 <a class="area" href="https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main/02-drone"><span class="index">02</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 15 15 5M5 5h10v10"/></svg><div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 180 112" fill="none" stroke="#193653" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <ellipse cx="90" cy="95" rx="52" ry="5" fill="#e4eff9" stroke-width="0"/>
 <defs><g id="drone-rotor">
@@ -211,7 +231,12 @@ body:has(dialog[open]){overflow:hidden}
 <circle cx="88" cy="77" r="3" fill="#193653" stroke-width="0"/>
 <circle cx="86" cy="75" r="1" fill="#f8fbff" stroke-width="0"/>
 <path d="M80 38H96" stroke-width="1" stroke="#155ee9"/>
-</svg></div><h3 data-ko="드론">Drones</h3><p data-ko="비행 플랫폼과 자율비행">Aerial platforms and autonomous flight</p></a>
+</svg></div><h3 id="area-02-drone" data-ko="드론">Drones</h3><p data-ko="비행 플랫폼과 자율비행">Aerial platforms and autonomous flight</p></a>
+<div class="folder-actions">
+<a href="https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main/02-drone" aria-labelledby="browse-02-drone area-02-drone"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 15.5V4a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1ZM2 7.5h16"/></svg><span id="browse-02-drone" data-ko="폴더 보기">Folders</span></a>
+<a href="./guide.html?area=02-drone" class="new-project" data-area="02-drone" aria-labelledby="create-02-drone area-02-drone"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg><span id="create-02-drone" data-ko="새 프로젝트">New project</span></a>
+</div></article>
+<article class="field" aria-labelledby="area-03-robot">
 <a class="area" href="https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main/03-robot"><span class="index">03</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 15 15 5M5 5h10v10"/></svg><div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 180 112" fill="none" stroke="#193653" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <ellipse cx="73" cy="99" rx="52" ry="5" fill="#e4eff9" stroke-width="0"/>
 <path d="M31 89H90V96C89 104 30 104 31 96Z" fill="#b1cae3"/>
@@ -257,7 +282,11 @@ body:has(dialog[open]){overflow:hidden}
 <circle cx="-8" cy="13" r="1.6" fill="#deebf7" stroke-width="0"/>
 <circle cx="8" cy="13" r="1.6" fill="#deebf7" stroke-width="0"/>
 </g>
-</svg></div><h3 data-ko="로봇">Robotics</h3><p data-ko="로봇 메커니즘과 관절 구동">Robot mechanisms and joint actuation</p></a>
+</svg></div><h3 id="area-03-robot" data-ko="로봇">Robotics</h3><p data-ko="로봇 메커니즘과 관절 구동">Robot mechanisms and joint actuation</p></a>
+<div class="folder-actions">
+<a href="https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main/03-robot" aria-labelledby="browse-03-robot area-03-robot"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 15.5V4a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1ZM2 7.5h16"/></svg><span id="browse-03-robot" data-ko="폴더 보기">Folders</span></a>
+<a href="./guide.html?area=03-robot" class="new-project" data-area="03-robot" aria-labelledby="create-03-robot area-03-robot"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg><span id="create-03-robot" data-ko="새 프로젝트">New project</span></a>
+</div></article>
 </div></section>
 <section class="about" id="about"><div class="wrap">
 <div><h2 data-ko="CAiM 연구실">CAiM Lab</h2><p class="sub" data-ko="전북대학교 · 대한민국 전주">Jeonbuk National University · Jeonju, Korea</p></div>
@@ -288,7 +317,12 @@ function language(k){
  translations.forEach(([n,en])=>n.textContent=k?n.dataset.ko:en);
  el('lang').textContent=k?'English':'한국어';el('lang').lang=k?'en':'ko';
  el('close').setAttribute('aria-label',k?'닫기':'Close');
- document.querySelectorAll('a[href^="./guide.html"]').forEach(a=>a.href='./guide.html'+(k?'?lang=ko':''));
+ document.querySelectorAll('a[href^="./guide.html"]').forEach(a=>{
+  const q=new URLSearchParams();
+  if(a.dataset.area)q.set('area',a.dataset.area);
+  if(k)q.set('lang','ko');
+  a.href='./guide.html'+(q.toString()?'?'+q:'');
+ });
 }
 el('lang').onclick=()=>language(document.documentElement.lang!=='ko');
 language(new URLSearchParams(location.search).get('lang')==='ko');
