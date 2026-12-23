@@ -1,15 +1,17 @@
 [CAiM Lab](../README.md) / Research areas
 
-# Drones
+# Drones · 드론
 
 Aerial platforms and autonomous flight.
 
-## Projects
-
-No project briefs have been published in this area yet.
+**[View all folders](https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main/02-drone)** · **[New project](https://jbnu-caim.github.io/guide.html?area=02-drone)** · **[새 프로젝트 등록](https://jbnu-caim.github.io/guide.html?area=02-drone&lang=ko)**
 
 ## For lab members
 
-Create `02-drone/project-name/README.md` and add a link to this list in the same pull request. Include only the approved overview. Keep original files in the assigned private repository.
+Use [QDD example](../03-robot/qdd-actuator/README.md) as a model. Choose a unique project folder and save the public overview at `02-drone/project-name/README.md`. Submit it from a new branch. GitHub lists the folder after merge.
 
-[Project editor](https://jbnu-caim.github.io/guide.html) · [Submission guide](../CONTRIBUTING.md) · [드론 연구 등록 안내](../CONTRIBUTING.md#한국어-안내)
+**드론 분야 등록**　위의 **새 프로젝트 등록**을 누르면 이 분야가 선택됩니다. 공개할 제목과 폴더명을 입력하고 소개글을 복사하세요. GitHub에 붙여넣고 새 브랜치에 저장한 뒤 변경 요청(PR)을 제출하세요. 병합하면 폴더 목록에 자동으로 표시됩니다.
+
+Keep design files and raw data private. 설계 원본과 실험 데이터는 비공개 저장소에만 보관하세요.
+
+[Submission guide](../CONTRIBUTING.md) · [한국어 안내](../CONTRIBUTING.md#한국어-안내)
