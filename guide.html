@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Project submission · CAiM Lab</title>
+<title>Project folders · CAiM Lab</title>
 <style>
 :root{--navy:#102743;--blue:#123b8c;--green:#164fdb;--line:#d1ddeb;--gray:#4a6071}
 *{box-sizing:border-box}
@@ -27,11 +27,8 @@ label{font-size:14px;display:block;font-weight:650;margin-bottom:13px}
 .box,.cols label,input,select{min-width:0}
 .location{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
 .where{font-size:14px;background:#eef4fb;padding:12px 15px;margin-bottom:14px;border-radius:8px;color:var(--blue)}
-.where code,#line{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;word-break:break-all}
+.where code{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;word-break:break-all}
 .where code{display:block;margin-top:3px}
-.entry{padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
-.entry b{font-size:14px}
-#line{min-height:56px;padding:8px 10px;background:#f6f8fa;resize:vertical;margin:8px 0}
 #warning{color:#923509;font-weight:600}
 [aria-invalid="true"]{border-color:#ad420b}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -67,55 +64,78 @@ h2{font-size:21px}h3{font-size:24px;line-height:1.22}.where{border-left:3px soli
 #submit ol{max-width:920px}#submit summary{font-size:19px}#submit:target{border-color:var(--green)}
 #submit :is(a,summary){color:#164fdb}.bar{min-height:72px}input[type=date]{appearance:none;height:43px}
 @media(max-width:610px){.bar{padding:13px 0;gap:11px}.nav{gap:15px}.logo{font-size:21px}.tools{margin-left:0}.box{padding:16px}#submit{padding:16px}.flow p{display:none}.nav button{font-size:13px}.actions button,.tools button{padding:8px 10px}.flow{gap:8px}.flow div{padding-top:5px}}
+
+[hidden]{display:none!important}
+#category:disabled,#slug:disabled,#f0:disabled{opacity:1;background:#f6f9fb;color:#304c66;-webkit-text-fill-color:#304c66}
+#optional{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+#optional summary{color:var(--blue);margin-bottom:13px}
+#optional .tip{margin-bottom:14px}
+#folder-tip{margin-top:-4px}
+#check-area{display:block;margin-top:4px}
+.where b{line-height:1.4}
+.actions button:disabled{opacity:.5;pointer-events:none}
+#open{display:block;text-align:center;margin-bottom:10px;line-height:1.4;padding:13px;text-decoration:none;font-size:15px}
+#open[aria-disabled=true]{cursor:default;background:#edf2fa;border-color:#d1ddeb;color:#506685}
+#instruction{margin-bottom:14px}
+#result:empty{display:none}
+#mode{color:var(--blue)}
+#raw{margin-top:12px}
+#raw summary{font-size:14px}
+#status:empty{display:none}
+#warning:empty{display:none}
+#warning{font-size:14px}
+#status{font-size:14px}
+#optional .cols:last-child{margin-bottom:0}
+#result p:first-child{margin-top:0}
+@media(max-width:610px){.intro{font-size:14px}.box h2{font-size:19px}.flow{gap:6px}.location{margin-bottom:0;padding-bottom:4px}.where{padding:11px}#open{font-size:14px}#result{padding-bottom:14px;margin-bottom:14px}}
 </style></head>
 <body>
 <header><div class="bar wrap">
 <a class="logo" href="./index.html">CA<i>i</i>M Lab<small>JBNU</small></a>
-<nav class="nav"><a href="#submit" data-ko="등록 순서">How to submit</a><a href="https://github.com/JBNU-CAIM/jbnu-caim.github.io" rel="noreferrer" target="_blank">GitHub</a><button id="lang" lang="ko">한국어</button></nav>
+<nav class="nav"><a href="#submit" data-ko="등록 순서">How to publish</a><a href="https://github.com/JBNU-CAIM/jbnu-caim.github.io" rel="noreferrer" target="_blank">GitHub</a><button id="lang" lang="ko">한국어</button></nav>
 </div></header>
 <main class="wrap">
-<h1 data-ko="프로젝트 소개 작성">Write a project overview</h1>
-<p class="intro" data-ko="QDD 예시를 보고 새 프로젝트를 영어로 작성하세요. 입력한 내용은 이 기기에 저장되거나 외부에 전송되지 않습니다.">Start with the QDD example, then draft your own entry in English. This page does not save or upload your work.</p>
+<h1 data-ko="프로젝트 폴더 만들기">Create a project folder</h1>
+<p class="intro" data-ko="연구 분야, 제목, 폴더명만 있으면 시작할 수 있습니다. 소개글은 나중에 추가해도 됩니다.">Start with a research area, a title and a folder name. You can add research details later.</p>
 <div class="flow">
-<div><b><span>01</span><span style="font:inherit;color:inherit" data-ko="분야 정하기">Choose an area</span></b><p data-ko="한 프로젝트에는 폴더 한 개를 사용합니다.">Give each project its own folder.</p></div>
-<div><b><span>02</span><span style="font:inherit;color:inherit" data-ko="공개할 내용 검토하기">Review the text</span></b><p data-ko="연구실에서 먼저 공개 승인을 받습니다.">Get lab approval before sharing anything publicly.</p></div>
-<div><b><span>03</span><span style="font:inherit;color:inherit" data-ko="변경 요청 제출하기">Open a pull request</span></b><p data-ko="소개 문서와 해당 분야의 목록을 함께 제출합니다.">Submit the overview and its listing together.</p></div>
+<div><b><span>01</span><span style="font:inherit;color:inherit" data-ko="분야와 프로젝트명 입력">Name your project</span></b><p data-ko="한 프로젝트에 한 폴더를 사용합니다.">Choose one folder per project.</p></div>
+<div><b><span>02</span><span style="font:inherit;color:inherit" data-ko="GitHub에 README 붙여넣기">Paste the README on GitHub</span></b><p data-ko="선택한 분야의 하위 경로가 자동으로 열립니다.">The editor opens at your chosen path.</p></div>
+<div><b><span>03</span><span style="font:inherit;color:inherit" data-ko="새 브랜치에서 변경 요청 제출">Submit a pull request</span></b><p data-ko="main에 병합하면 분야별 폴더 목록에 나타납니다.">After merging, the folder appears in the area directory.</p></div>
 </div>
-<noscript>Enable JavaScript to use the editor, or copy the RESEARCH_TEMPLATE.md file from the repository.</noscript>
+<noscript>Enable JavaScript to use this editor, or copy RESEARCH_TEMPLATE.md from the repository.</noscript>
 <div class="layout"><section class="box">
 <div class="row"><h2 data-ko="프로젝트 정보">Project details</h2><div class="tools"><button id="example" data-ko="QDD 예시">QDD example</button><button class="primary" id="blank">New project</button></div></div>
-<div class="location"><div class="cols">
+<div class="location">
 <label><span data-ko="연구 분야">Research area</span><select id="category" autocomplete="off" required>
 <option value="" data-ko="선택하세요">Select an area</option><option value="01-ground" data-ko="자율 지상체">Autonomous Ground Vehicles</option><option value="02-drone" data-ko="드론">Drones</option><option value="03-robot" data-ko="로봇">Robotics</option>
 </select></label>
-<label><span data-ko="프로젝트 폴더명">Project folder</span><input id="slug" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="qdd-actuator" maxlength="80" required aria-describedby="folder-tip warning"></label>
-</div>
-<p class="tip" id="folder-tip" data-ko="폴더명에는 영문 소문자, 숫자, 단어 사이에 하이픈 하나를 사용하세요. 기존 프로젝트는 같은 폴더명을 유지하세요.">Use lowercase letters and digits with single hyphens between words. Keep the same folder when updating a project.</p>
+<label><span data-ko="공개 프로젝트명">Project title</span><input id="f0" autocomplete="off" maxlength="100" required dir="auto"></label>
+<label><span data-ko="프로젝트 폴더명">Project folder</span><input id="slug" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="project-name" maxlength="80" required aria-describedby="folder-tip warning"></label>
+<p class="tip" id="folder-tip" data-ko="영문 소문자와 숫자를 쓰고 단어 사이에 하이픈을 넣으세요. 기존 프로젝트는 해당 폴더에서 수정하세요.">Use lowercase letters, digits and single hyphens between words. For updates, edit the existing folder.</p>
+<a id="check-area" class="tip" href="https://github.com/JBNU-CAIM/jbnu-caim.github.io/tree/main" rel="noopener noreferrer" target="_blank" data-ko="GitHub에서 기존 폴더 확인">Check existing folders on GitHub</a>
 <p id="warning" role="alert"></p></div>
-<div id="fields"></div>
-<p class="tip" data-ko="공개 승인을 받은 내용만 영어로 작성하세요. 미공개 수치, 설계 자료, 연락처와 내부 링크는 제외하세요.">Write in English. Leave out unpublished figures, design files, personal contact details and internal links.</p>
-</section>
+<details id="optional"><summary data-ko="연구 소개 추가 · 선택 사항">Research details · optional</summary>
+<p class="tip" data-ko="공개할 수 있는 내용만 작성하세요. 개인 연락처, 미공개 수치와 내부 링크는 제외하세요.">Use public information only. Leave out contact details, unpublished figures and internal links.</p>
+<div id="fields"></div></details></section>
 <section class="box right">
 <div class="row"><h2 data-ko="미리보기">Preview</h2><span class="label" id="mode"></span></div>
 <div class="where"><b id="project-label"></b><code id="path"></code></div>
-<article id="result" lang="en"></article>
-<div class="actions"><button class="primary" id="copy" data-ko="소개글 복사">Copy Markdown</button><button id="save" data-ko="README.md 받기">Download README.md</button></div>
-<details id="raw"><summary data-ko="마크다운 원문 보기">View Markdown</summary><textarea id="markdown" aria-label="Project Markdown" lang="en" readonly></textarea></details>
-<div class="entry"><b data-ko="분야별 목록에 넣을 링크">Area listing</b>
-<p class="tip"><span data-ko="다음 파일의 프로젝트 목록에 이 한 줄을 추가하세요.">Add this line to the project list in</span> <code id="index-path"></code></p>
-<textarea id="line" rows="2" readonly aria-label="Markdown link" lang="en"></textarea>
-<button id="copy-link" data-ko="목록 링크 복사">Copy listing</button></div>
+<article id="result" dir="auto"></article>
+<a id="open" class="open" aria-disabled="true" target="_blank" rel="noopener noreferrer" data-ko="README 복사 후 GitHub에서 폴더 만들기">Copy README and open GitHub</a>
+<p id="instruction" class="tip"></p>
+<div class="actions"><button id="copy" data-ko="README 복사">Copy README</button><button id="save" data-ko="README.md 받기">Download README.md</button></div>
 <output id="status" role="status"></output>
-<div class="note" data-ko="공개 브랜치와 검토 중인 변경 요청은 누구나 볼 수 있습니다. 원본은 담당 프로젝트의 비공개 저장소에만 올리세요.">Public branches and pull requests are visible during review. Keep original files in your project’s private repository.</div>
+<details id="raw"><summary data-ko="마크다운 원문 보기">View Markdown</summary><textarea id="markdown" aria-label="Project Markdown" readonly></textarea></details>
+<div class="note" data-ko="새 브랜치와 변경 요청도 누구나 볼 수 있습니다. 설계 원본과 연구 기록은 담당 프로젝트의 비공개 저장소에만 올리세요.">Anyone can see public branches and pull requests before merge. Keep design files and research records in your project’s private repository.</div>
 </section></div>
-<details id="submit" open><summary data-ko="GitHub에 등록하는 순서">How to submit on GitHub</summary>
+<details id="submit" open><summary data-ko="GitHub에 등록하는 순서">How to publish on GitHub</summary>
 <ol>
-<li data-ko="제목과 폴더명을 포함한 전체 문구에 대해 연구실에서 공개 승인을 받으세요.">Ask your lab to approve the public text, including the title and folder name.</li>
-<li data-ko="공용 저장소를 포크한 뒤 최신 main에서 새 브랜치를 만드세요. 쓰기 권한이 있으면 공용 저장소에서 직접 브랜치를 만들어도 됩니다.">Fork the lab repository and create a branch from the latest main. Contributors with write access can branch directly in the lab repository.</li>
-<li data-ko="새 브랜치 최상위에서 Add file → Create new file을 선택하세요. 미리보기의 전체 경로를 입력하고 소개글을 붙여 넣으세요. 기존 프로젝트는 해당 문서만 수정하세요.">At the root of your new branch, select Add file → Create new file. Enter the full preview path, paste the project Markdown and commit. Edit the existing file when updating a project.</li>
-<li data-ko="같은 브랜치에서 분야 목록 파일에 상대 링크 한 줄을 넣으세요. 첫 등록이면 분야의 빈 안내 문구를 지우고 최상위 목록도 갱신하세요.">On the same branch, add the listing to the area README. For the first project in an area, remove the empty message and update the main index as well.</li>
-<li data-ko="두 변경 사항을 하나의 변경 요청으로 main에 제출하세요. 다른 연구원의 검토와 승인 후 반영합니다.">Check the links and open one pull request to main with both changes. Ask a colleague to review and approve it before merging.</li></ol>
-<a href="https://github.com/JBNU-CAIM/jbnu-caim.github.io" target="_blank" rel="noreferrer" data-ko="GitHub 공용 저장소 열기">Open the lab repository</a>
+<li data-ko="홈페이지 저장소에 쓰기 권한이 있는 GitHub 계정으로 로그인하세요. 새 프로젝트를 선택한 후 분야, 제목, 폴더명을 확인하세요.">Sign in to GitHub with write access to the website repository. Choose New project and check the area, title and folder name.</li>
+<li data-ko="파란색 버튼으로 README를 복사하고 GitHub를 여세요. 자동으로 채워진 경로를 확인한 뒤 편집기에 붙여넣고 Preview로 확인하세요. 자동 복사가 안 되면 이 창에서 원문을 직접 복사하세요.">Use the blue button to copy your README and open GitHub. Check the prefilled path, paste the text into the editor and choose Preview. If needed, return here and copy the Markdown manually.</li>
+<li data-ko="Commit changes에서 새 브랜치 만들기를 선택하고 변경 사항을 저장하세요. 프로젝트 폴더와 README.md가 함께 만들어집니다.">Choose Commit changes, select the option to create a new branch and save. This creates the folder together with its README.md.</li>
+<li data-ko="main을 대상으로 변경 요청(PR)을 제출하세요. Files changed에서 공개 내용을 확인한 뒤 다른 연구원 1명의 승인을 받아 병합하세요.">Open a pull request to main. Review Files changed and obtain one approval from another researcher with write access before merging.</li>
+<li data-ko="병합된 폴더는 해당 분야의 GitHub 목록에 자동으로 나타납니다. 분야별 README를 따로 편집할 필요가 없습니다.">After merge, GitHub lists the project folder in its area automatically. No separate edit to the area README is needed.</li></ol>
+<a href="https://github.com/JBNU-CAIM/jbnu-caim.github.io" target="_blank" rel="noopener noreferrer" data-ko="GitHub 공용 저장소 열기">Open the lab repository</a>
 </details>
 </main><footer class="wrap">CAiM Lab · Jeonbuk National University</footer>
 <script>
@@ -126,105 +146,127 @@ const L=(en,kr)=>ko?kr:en;
 const questions=["Research question", "Approach", "Evidence", "Next steps"];
 const sample=["QDD Actuators for Humanoid Robots", "Humanoid robotics", "Design review", "@Jaunkim-JBNU", "2026-12-23", "How can a humanoid shoulder support the arm and its payload while moving smoothly and responding quickly?", "We are developing a quasi-direct drive (QDD) actuator for the shoulder. We compare output structures under the same load to study how their shape affects mass and tilt.", "Our models compare deformation and load sharing. Physical tests of joint performance and durability are still pending.", "We plan to test the shoulder under load before adapting the actuator to other joints."];
 const spec=[['Project title','프로젝트 제목',100],['Topic','세부 주제',50],['Stage','연구 단계',40],['GitHub handle or team','GitHub 아이디 또는 팀명',60],['Last updated','기준일',10],...questions.map((t,i)=>[t,['연구 질문','접근 방법','확인한 근거','다음 과제'][i],350])];
-const hints=['Research project name','Humanoid robotics','','@username or team name','','What problem are you investigating?','What are you comparing and how?','What have you measured or modeled? What remains uncertain?','What will you test next?'];
-let modified=false;
+const repo='https://github.com/JBNU-CAIM/jbnu-caim.github.io';
+const areas={'01-ground':'Autonomous Ground Vehicles','02-drone':'Drones','03-robot':'Robotics'};
+const opts=new URLSearchParams(location.search);
+let chosen=Object.hasOwn(areas,opts.get('area'))?opts.get('area'):'';
+const category=$('category'),folder=$('slug'),nameField=$('f0');
+let modified=false,manual=false;
 const fields=spec.map(([label,hint,size],i)=>{
+ if(!i)return nameField;
  let parent=$('fields');
  if(i===1||i===3){const line=document.createElement('div');line.className='cols';parent.append(line)}
- if(i>=1&&i<=4)parent=parent.lastElementChild;
+ if(i<=4)parent=parent.lastElementChild;
  const el=document.createElement(i>4?'textarea':i===2?'select':'input');
- if(i===2){for(const stage of ['Planning','Design review','Implementation','Simulation','Testing','Analysis','Published','Completed'])el.add(new Option(stage,stage))}
+ if(i===2){el.add(new Option('—',''));for(const stage of ['Planning','Design review','Implementation','Simulation','Testing','Analysis','Published','Completed'])el.add(new Option(stage,stage))}
  if(i===4)el.type='date';
  if(i>4)el.rows=3;
- el.id='f'+i;el.autocomplete='off';if(hints[i])el.placeholder=hints[i];if(i!==2&&i!==4)el.maxLength=size;
+ el.id='f'+i;el.autocomplete='off';if(i===3)el.placeholder='@username';if(i!==2&&i!==4)el.maxLength=size;
  const wrap=document.createElement('label');const title=document.createElement('span');title.textContent=label;title.dataset.ko=hint;wrap.append(title,el);parent.append(wrap);
- el.addEventListener('input',()=>{modified=true;render()});return el
+ return el
 });
-const category=$('category'),folder=$('slug');
-for(const field of [category,folder])field.addEventListener('input',()=>{modified=true;render()});
-function reset(isExample){
+function reset(example){
  if(modified&&!confirm(L('Discard this draft?', '작성 중인 내용을 지울까요?')))return false;
- category.disabled=folder.disabled=isExample;
- category.value=isExample?'03-robot':'';
- folder.value=isExample?'qdd-actuator':'';
- const d=new Date();const now=new Date(d.getTime()-60000*d.getTimezoneOffset()).toISOString().slice(0,10);
- fields.forEach((el,i)=>{
-  el.disabled=isExample;
-  el.value=isExample?sample[i]:i===2?'Planning':i===4?now:'';
- });
-
-
- modified=false;render();fitExample();return true
+ category.disabled=folder.disabled=example;
+ category.value=example?'03-robot':chosen;
+ folder.value=example?'qdd-actuator':'';
+ fields.forEach((el,i)=>{el.disabled=example;el.value=example?sample[i]:''});
+ $('optional').open=example;$('raw').open=false;manual=false;modified=false;render();fitExample();return true
 }
 function fitExample(){
  for(const t of fields.slice(5)){t.style.height='auto';if(t.disabled)t.style.height=(t.scrollHeight+3)+'px'}
 }
+$('optional').ontoggle=fitExample;
 addEventListener('resize',fitExample);
 function clean(s){return s.trim().replace(/\s+/g,' ')}
-function safe(text){
- return Array.from(text).map(c=>'\\`*_{}[]<>#+!|~$@'.includes(c)?'\\'+c:c).join('')
-}
-function validFolder(){return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(folder.value)&& !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(folder.value)}
-function hasContact(s){return /(https?:\/\/|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|(?:^|\D)01[016789][ .-]?\d{3,4}[ .-]?\d{4}(?:\D|$))/i.test(s)}
+function safe(text){return Array.from(text).map(c=>'\\`*_{}[]<>#+!|~$@'.includes(c)?'\\'+c:c).join('')}
+function sensitive(s){return /(https?:\/\/|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|(?:^|\D)01[016789][ .-]?\d{3,4}[ .-]?\d{4}(?:\D|$)|[<>]|[\u202a-\u202e\u2066-\u2069]|\{[{%]|(?:github_pat_|gh[pousr]_)[a-z0-9_]+|-----BEGIN .*PRIVATE KEY)/i.test(s)}
+for(const el of [category,folder,...fields])el.addEventListener('input',()=>{
+ modified=true;
+ if(el===category)chosen=category.value;
+ if(el===folder)manual=!!folder.value;
+ if(el===nameField&&!manual)folder.value=sensitive(el.value)?'':el.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,80).replace(/^-+|-+$/g,'');
+ render()
+});
 function render(){
- const vals=fields.map((el,i)=>clean(el.value)||'['+spec[i][0]+']');
- const [name,area,state,by,date,...body]=vals;
- const demo=category.disabled;
- const good=validFolder();
- const invalid=folder.value!==''&&!good;
- folder.setAttribute('aria-invalid',String(invalid));
- $('warning').textContent=invalid?L('Choose a valid folder name. Avoid spaces, repeated hyphens, reserved names and slashes.','폴더명에서 공백, 연속 하이픈, 예약어와 경로 구분자를 빼 주세요.'):'';
- $('project-label').textContent=(category.value?category.selectedOptions[0].text+' · ':'')+L('Overview','프로젝트 소개글');
- $('index-path').textContent=(category.value||'[area]')+'/README.md';
- $('path').textContent=(category.value||'[area]')+'/'+(good?folder.value:'[folder]')+'/README.md';
- $('line').value=category.value&&good&&clean(fields[0].value)&&!hasContact(name)?'- ['+safe(name)+']('+folder.value+'/README.md)':'';
- $('mode').textContent=demo?L('QDD example','QDD 예시'):L('Draft','작성 중');
- $('blank').textContent=demo?L('New project','새 연구 작성'):L('Clear draft','다시 쓰기');
- const credit=/^@[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(by)?'['+by+'](https://github.com/'+by.slice(1)+')':safe(by);
- const info='**'+safe(area)+'** · '+safe(state)+' · '+credit+' · '+date;
+ const vals=fields.map(el=>clean(el.value));
+ const [name,topic,state,by,date,...body]=vals;
+ const demo=category.disabled,area=category.value,slug=folder.value;
+ const taken=!demo&&area==='03-robot'&&slug==='qdd-actuator';
+ const good=!taken&&slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(slug);
+ const unsafe=vals.some(sensitive);
+ const valid=Object.hasOwn(areas,area)&&good&&!!name&&!unsafe;
+ const path=(area||'[area]')+'/'+(good?slug:'[folder]')+'/README.md';
+ folder.setAttribute('aria-invalid',String(!!slug&&!good));
+ $('warning').textContent=taken?L('This folder belongs to the QDD example. Choose a different name.','QDD 예시가 이미 사용하는 경로입니다. 다른 폴더명을 선택하세요.'):slug&&!good?L('Use lowercase letters, digits and single hyphens. Avoid reserved names and slashes.','폴더명에 영문 소문자, 숫자, 단어 사이 하이픈을 사용하세요. 예약어와 경로 구분자는 제외하세요.'):unsafe?L('Remove URLs, contact information, credentials and markup.','URL, 연락처, 인증 정보와 태그를 빼 주세요.'):'';
+ $('check-area').href=repo+'/tree/main'+(area?'/'+area:'');
+ $('project-label').textContent=(area?category.selectedOptions[0].text+' · ':'')+L('Project file','프로젝트 파일');
+ $('path').textContent=path;
+ $('mode').textContent=demo?L('QDD · read only','QDD · 읽기 전용'):L('Draft','작성 중');
+ $('blank').textContent=demo?L('New project','새 프로젝트'):L('Clear draft','다시 쓰기');
+ $('example').disabled=demo;
+ $('blank').classList.toggle('primary',demo);
+ $('status').textContent='';
+ $('open').hidden=demo;
+ $('open').setAttribute('aria-disabled',String(!valid||demo));
+ if(!demo&&valid)$('open').href=repo+'/new/main?filename='+encodeURIComponent(path);else $('open').removeAttribute('href');
+ $('instruction').textContent=demo?L('Choose New project to start your own folder.','새 프로젝트를 눌러 본인의 폴더를 만드세요.'):valid?L('Only the path is sent to GitHub. Paste the copied text in the editor and commit to a new branch.','GitHub에는 경로만 전달됩니다. 편집기에 복사한 내용을 붙여넣고 새 브랜치에 저장하세요.'):L('Choose an area and enter a public title and a unique folder name.','분야를 선택하고 공개할 제목과 고유한 폴더명을 입력하세요.');
+ $('copy').disabled=$('save').disabled=!valid;
+ $('raw').hidden=!valid;
  const out=$('result');out.replaceChildren();
+ $('markdown').value='';
+ if(!name||unsafe)return;
+ const credit=/^@[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(by)?'['+by+'](https://github.com/'+by.slice(1)+')':safe(by);
+ const info=[topic?'**'+safe(topic)+'**':'',safe(state),credit,safe(date)].filter(Boolean).join(' · ');
  const h=document.createElement('h3');h.textContent=name;out.append(h);
- const meta=document.createElement('div');meta.id='meta';meta.textContent=[area,state,by,date].join(' · ');out.append(meta);
- const lines=['# '+safe(name),'',info,''];
- const scope="This overview is public. Design files and research records stay in the lab\u2019s private repository.";
+ const lines=['[CAiM Lab](../../README.md) / ['+areas[area]+'](../README.md)','','# '+safe(name),''];
+ if(info){const meta=document.createElement('div');meta.id='meta';meta.textContent=[topic,state,by,date].filter(Boolean).join(' · ');out.append(meta);lines.push(info,'')}
+ const scope='This overview is public. Design files and research records stay in the lab’s private repository.';
  [...questions,'Access'].forEach((heading,i)=>{
  const value=i<4?body[i]:scope;
+ if(!value)return;
  const line=document.createElement('p'),b=document.createElement('b');b.textContent=heading;line.append(b,document.createTextNode(value));out.append(line);
  lines.push('- **'+heading+'** — '+safe(value))});
- $('markdown').value=fields.some(el=>hasContact(el.value))?L('Remove URLs, emails and phone numbers.','URL, 이메일, 전화번호를 빼 주세요.'):lines.join('\n')+'\n';$('status').textContent=''
-}
-function check(){
- if(!category.value){$('status').textContent=L('Choose a research area.','연구 분야를 선택해 주세요.');category.focus();return false}
- if(!validFolder()){$('status').textContent=L('Check your project folder name.','프로젝트 폴더명을 확인해 주세요.');folder.focus();return false}
- const missing=fields.findIndex(el=>!clean(el.value));
- if(missing>=0){$('status').textContent=L('Complete the field “'+spec[missing][0]+'”.',spec[missing][1]+' 항목을 입력해 주세요.');fields[missing].focus();return false}
- const korean=fields.find(el=>/[가-힣ㄱ-ㅎㅏ-ㅣ]/u.test(el.value));
- if(korean){$('status').textContent=L('Please write public entries in English.','공개할 글은 영어로 작성해 주세요.');korean.focus();return false}
- const link=fields.find(el=>hasContact(el.value));
- if(link){$('status').textContent=L('Remove URLs, emails and phone numbers.','URL, 이메일, 전화번호를 빼 주세요.');link.focus();return false}
- return true
+ if(valid)$('markdown').value=lines.join('\n')+'\n'
 }
 $('example').onclick=()=>reset(true);
-$('blank').onclick=()=>{if(reset(false))category.focus()};
-async function copy(id){
- if(!check())return;
- const source=$(id);
- try{await navigator.clipboard.writeText(source.value);$('status').textContent=id==='line'?L('Listing copied.','목록 링크를 복사했습니다.'):L('Markdown copied.','소개글을 복사했습니다.')}
- catch(e){if(id==='markdown')$('raw').open=true;source.focus();source.select();$('status').textContent=L('Press Ctrl+C or ⌘C to copy the selection.','선택된 글을 Ctrl+C 또는 ⌘C로 복사하세요.')}
+$('blank').onclick=()=>{if(reset(false))(category.value?nameField:category).focus()};
+function manualCopy(){
+ $('raw').open=true;$('markdown').focus();$('markdown').select();
+ $('status').textContent=L('Copy the selected text with Ctrl+C or ⌘C, then paste it in GitHub.','선택된 글을 Ctrl+C 또는 ⌘C로 복사한 뒤 GitHub에 붙여넣으세요.')
 }
-$('copy').onclick=()=>copy('markdown');
-$('copy-link').onclick=()=>copy('line');
-$('save').onclick=()=>{if(!check())return;
+function copied(){
+ $('status').textContent=L('README copied. Paste it into the GitHub editor.','README를 복사했습니다. GitHub 편집기에 붙여넣으세요.')
+}
+$('copy').onclick=async()=>{
+ if(!$('markdown').value)return;
+ try{await navigator.clipboard.writeText($('markdown').value);copied()}catch(e){manualCopy()}
+};
+$('open').onclick=event=>{
+ const text=$('markdown').value;
+ if(!text||category.disabled||!$('open').hasAttribute('href')){event.preventDefault();return}
+ const wasOpen=$('raw').open;
+ $('raw').open=true;$('markdown').focus({preventScroll:true});$('markdown').select();
+ let ok=false;
+ try{ok=document.execCommand('copy')}catch(e){}
+ if(ok){$('raw').open=wasOpen;$('open').focus({preventScroll:true});copied();return}
+ $('raw').open=wasOpen;$('open').focus({preventScroll:true});
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(copied,manualCopy);
+ else manualCopy()
+};
+$('save').onclick=()=>{
+ if(!$('markdown').value)return;
  const link=document.createElement('a');const data=URL.createObjectURL(new Blob([$('markdown').value],{type:'text/markdown;charset=utf-8'}));
- link.href=data;link.download='README.md';link.click();setTimeout(()=>URL.revokeObjectURL(data),1000);
- $('status').textContent=L('README.md is ready. Review it with your lab before publication.','README.md를 만들었습니다. 공개 전에 연구실에서 문구를 확인하세요.')};
+ link.href=data;link.download='README.md';link.click();setTimeout(()=>URL.revokeObjectURL(data),1200);
+ $('status').textContent=L('README.md downloaded. Follow the publishing steps below.','README.md를 만들었습니다. 아래 순서에 따라 GitHub에 등록하세요.')
+};
 const labels=[...document.querySelectorAll('[data-ko]')].map(el=>[el,el.textContent]);
 $('lang').onclick=()=>{
  ko=!ko;document.documentElement.lang=ko?'ko':'en';$('lang').textContent=L('한국어','English');$('lang').lang=ko?'en':'ko';
  for(const [el,en] of labels)el.textContent=L(en,el.dataset.ko);
  document.querySelector('.logo').href=ko?'./index.html?lang=ko':'./index.html';render();fitExample()
 };
-reset(true);
-if(new URLSearchParams(location.search).get('lang')==='ko')$('lang').click();
+reset(!chosen);
+if(opts.get('lang')==='ko')$('lang').click();
 </script>
 </body></html>
