@@ -1,9 +1,21 @@
-# 휴머노이드 로봇 관절용 QDD 액추에이터 개발
+[CAiM Lab](../../README.md) / [Robotics](../README.md)
 
-**휴머노이드 로봇 · 기계설계** · 설계 검토 · [@Jaunkim-JBNU](https://github.com/Jaunkim-JBNU) · 2026-12-23
+# QDD Actuators for Humanoid Robots
 
-- **연구 질문**　휴머노이드 로봇의 어깨가 팔과 물체의 무게를 지탱하면서도 빠르고 부드럽게 움직이려면 구동부를 어떻게 설계해야 할까요?
-- **접근 방법**　어깨 관절부터 준직접구동(Quasi-Direct Drive, QDD) 액추에이터를 설계합니다. 같은 하중에서 출력부 형상에 따라 질량과 기울기가 어떻게 달라지는지 비교합니다.
-- **현재까지의 근거**　출력부의 변형과 하중 분담을 모델로 비교했습니다. 완성된 관절의 구동 성능과 내구성은 아직 실물 시험으로 확인하지 않았습니다.
-- **다음 과제**　하중을 견디는 능력과 구동 성능을 우선해 어깨 관절을 검증하고, 이후 다른 관절로 연구를 확대할 계획입니다.
-- **자료 범위**　연구 소개만 공개합니다. 설계 원본과 해석 자료는 연구실 내부에서 관리합니다.
+**Humanoid robotics** · Design review · [@Jaunkim-JBNU](https://github.com/Jaunkim-JBNU) · 2026-12-23
+
+- **Research question** — How can a humanoid shoulder support the arm and its payload while moving smoothly and responding quickly?
+- **Approach** — We are developing a quasi-direct drive (QDD) actuator for the shoulder. We compare output structures under the same load to study how their shape affects mass and tilt.
+- **Evidence** — Our models compare deformation and load sharing. Physical tests of joint performance and durability are still pending.
+- **Next steps** — We plan to test the shoulder under load before adapting the actuator to other joints.
+- **Access** — This overview is public. Design files and research records stay in the lab’s private repository.
+
+## Why start at the shoulder?
+
+When an arm reaches forward, a small tilt at the shoulder can shift the hand away from its target. We study where the output structure needs stiffness and where it can save mass without compromising the way the arm carries a load.
+
+![Concept illustration of a humanoid shoulder joint](../../shoulder.svg)
+
+*Concept illustration for orientation. The research design remains private.*
+
+[Robotics projects](../README.md) · [How to contribute](../../CONTRIBUTING.md)
